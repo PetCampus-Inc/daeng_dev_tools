@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; font: 12px/1.4 -apple-system, BlinkMacSystemFont, sans-serif; color: #222; background: #fff; }
+  .bar { display: flex; gap: 6px; padding: 8px; border-bottom: 1px solid #e5e5e5; align-items: center; }
+  button { font: inherit; padding: 6px 10px; border: 1px solid #ccc; border-radius: 6px; background: #fff; cursor: pointer; }
+  button.primary { background: #0d99ff; border-color: #0d99ff; color: #fff; }
+  #status { margin-left: auto; color: #666; }
+  textarea { box-sizing: border-box; width: 100%; height: calc(100vh - 46px); border: 0; padding: 8px;
+             font: 11px/1.5 ui-monospace, Menlo, monospace; resize: none; outline: none; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <button class="primary" id="download">.md 저장</button>
+    <button id="copy">복사</button>
+    <button id="refresh">다시 추출</button>
+    <label><input type="checkbox" id="desc"> 디스크립션만</label>
+    <label><input type="checkbox" id="css"> 레이아웃 CSS 포함</label>
+    <span id="status">추출 중…</span>
+  </div>
+  <textarea id="out" spellcheck="false"></textarea>
+<script>
+  var out = document.getElementById('out');
+  var status = document.getElementById('status');
+  var cssBox = document.getElementById('css');
+  var descBox = document.getElementById('desc');
+  var fileName = 'figma-spec.md';
+
+  window.onmessage = function (e) {
+    var msg = e.data.pluginMessage;
+    if (!msg) return;
+    if (msg.type === 'result') {
+      out.value = msg.markdown;
+      fileName = msg.fileName;
+      status.textContent = msg.markdown.split('\n').length + '줄';
+    } else if (msg.type === 'error') {
+      status.textContent = '오류: ' + msg.message;
+    }
+  };
+
+  document.getElementById('copy').onclick = function () {
+    out.focus();
+    out.select();
+    var ok = document.execCommand('copy');
+    parent.postMessage({ pluginMessage: { type: 'notify', text: ok ? '복사했습니다' : '복사 실패: 직접 선택해서 복사하세요' } }, '*');
+  };
+
+  document.getElementById('download').onclick = function () {
+    var blob = new Blob([out.value], { type: 'text/markdown;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+
+  function refresh() {
+    status.textContent = '추출 중…';
+    parent.postMessage({ pluginMessage: { type: 'refresh', includeCss: cssBox.checked, descOnly: descBox.checked } }, '*');
+  }
+  document.getElementById('refresh').onclick = refresh;
+  cssBox.onchange = refresh;
+  descBox.onchange = refresh;
+</script>
+</body>
+</html>

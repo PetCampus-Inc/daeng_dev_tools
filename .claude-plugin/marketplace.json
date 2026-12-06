@@ -1,0 +1,16 @@
+{
+  "name": "knockdog-dev-tools",
+  "owner": {
+    "name": "knockdog"
+  },
+  "metadata": {
+    "description": "knockdog 팀 공용 Claude Code 플러그인"
+  },
+  "plugins": [
+    {
+      "name": "knockdog",
+      "source": "./",
+      "description": "PRD·피그마 기반 작업문서 생성 등 팀 공용 Claude Code 스킬"
+    }
+  ]
+}
