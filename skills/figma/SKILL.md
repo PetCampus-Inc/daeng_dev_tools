@@ -18,7 +18,7 @@ description: 피그마 링크를 받아 Chrome에서 열고, 보기 권한만 �
 ## 준비
 - `anthropic-skills:chrome-browser` 스킬 규칙을 따른다. Chrome 도구를 한 번의 ToolSearch로 불러온다: `tabs_context_mcp, tabs_create_mcp, tabs_close_mcp, navigate, computer, javascript_tool`.
 - Chrome 확장이 연결되지 않았거나 Figma에 로그인되어 있지 않으면 멈추고 사용자에게 알린다.
-- 스크립트 생성기: 이 스킬 폴더 기준 `../../figma-spec-export/browser/build.py`.
+- 스크립트 생성기: 이 스킬 폴더 기준 `figma-spec-export/browser/build.py`.
 
 ## 순서
 
