@@ -14,14 +14,14 @@ Claude Code에서 실행합니다.
 
 | 명령 | 하는 일 |
 | --- | --- |
-| [`/knockdog:figma`](skills/figma) | 피그마 링크의 화면 텍스트와 디스크립션을 md로 추출 |
+| [`/knockdog:figma-to-md`](skills/figma-to-md) | 피그마 링크의 화면 텍스트와 디스크립션을 md로 추출 |
 | [`/knockdog:spec`](skills/spec) | 추출한 md와 노션 PRD를 대조해 작업문서 초안 생성 |
 
 사용법은 각 폴더의 README에 있습니다.
 
 ## 스킬 추가하기
 1. `skills/<이름>/SKILL.md`에 스킬을 작성합니다. 명령은 `/knockdog:<이름>`이 됩니다.
-2. 같은 폴더에 사용법을 적은 `README.md`를 둡니다. 스킬이 쓰는 스크립트도 이 폴더에 넣습니다.
+2. 같은 폴더에 사용법을 적은 `README.md`를 둡니다. 스킬이 쓰는 코드는 `scripts/`에 넣습니다.
 3. `.claude-plugin/plugin.json`의 `version`을 올리고 위 표에 한 줄 추가합니다.
 
 공개 레포이므로 내부 API 주소, 실제 피그마·노션 링크, 키나 토큰은 올리지 않습니다.

@@ -1,6 +1,6 @@
 # /knockdog:spec
 
-`/knockdog:figma`로 추출한 md와 노션 PRD를 대조해 작업문서 초안과 기획자 질문 목록을 만듭니다.
+`/knockdog:figma-to-md`로 추출한 md와 노션 PRD를 대조해 작업문서 초안과 기획자 질문 목록을 만듭니다.
 
 ## 준비
 노션 PRD를 직접 찾게 하려면 Notion MCP를 추가하고 `/mcp` → notion에서 로그인합니다.
