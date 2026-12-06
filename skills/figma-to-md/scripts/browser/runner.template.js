@@ -2,12 +2,16 @@ await (async () => {
   const main = async (realFigma) => {
   if (!realFigma) return { ok: false, reason: "NO_FIGMA_API", message: "편집 권한이 없는 파일이거나 아직 로딩 중입니다." };
   const nodeId = __NODE_ID__;
+  const path = [];
 
   if (nodeId) {
     const target = await realFigma.getNodeByIdAsync(nodeId);
     if (!target) return { ok: false, reason: "NODE_NOT_FOUND", message: "노드를 찾지 못했습니다: " + nodeId };
     let page = target;
-    while (page && page.type !== "PAGE") page = page.parent;
+    while (page && page.type !== "PAGE") {
+      path.push(page.name);
+      page = page.parent;
+    }
     if (page && page !== realFigma.currentPage) await realFigma.setCurrentPageAsync(page);
     realFigma.currentPage.selection = target.type === "PAGE" ? [] : [target];
   } else {
@@ -48,7 +52,7 @@ await (async () => {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  return { ok: true, fileName: result.fileName, lines: result.markdown.split("\n").length };
+  return { ok: true, fileName: result.fileName, lines: result.markdown.split("\n").length, path };
   };
   const source = main.toString();
   let hash = 0x811c9dc5;

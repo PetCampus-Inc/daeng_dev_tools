@@ -15,7 +15,7 @@ Claude Code에서 실행합니다.
 | 명령 | 하는 일 |
 | --- | --- |
 | [`/knockdog:figma-to-md`](skills/figma-to-md) | 피그마 링크의 화면 텍스트와 디스크립션을 md로 추출 |
-| [`/knockdog:spec`](skills/spec) | 추출한 md와 노션 PRD를 대조해 작업문서 초안 생성 |
+| [`/knockdog:plan`](skills/plan) | 피그마 디스크립션과 노션 PRD를 대조해 작업문서 초안 생성 |
 
 사용법은 각 폴더의 README에 있습니다.
 
