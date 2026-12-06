@@ -27,6 +27,14 @@ def main():
         .replace("__NODE_ID__", json.dumps(node))
         .replace("/*__CODE_JS__*/", code)
     )
+    start = script.index("async (realFigma) =>")
+    end = script.index("\n  };\n  const source = main.toString();") + len("\n  }")
+    units = script[start:end].encode("utf-16-le")
+    codes = [int.from_bytes(units[i:i + 2], "little") for i in range(0, len(units), 2)]
+    digest = 0x811C9DC5
+    for c in codes:
+        digest = ((digest ^ c) * 0x01000193) & 0xFFFFFFFF
+    script = script.replace("__EXPECTED_LENGTH__", str(len(codes))).replace("__EXPECTED_HASH__", str(digest))
     if args.out:
         Path(args.out).write_text(script, encoding="utf-8")
         print(args.out)

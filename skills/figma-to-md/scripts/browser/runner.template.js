@@ -1,4 +1,5 @@
-await (async (realFigma) => {
+await (async () => {
+  const main = async (realFigma) => {
   if (!realFigma) return { ok: false, reason: "NO_FIGMA_API", message: "편집 권한이 없는 파일이거나 아직 로딩 중입니다." };
   const nodeId = __NODE_ID__;
 
@@ -48,4 +49,12 @@ await (async (realFigma) => {
   a.click();
   a.remove();
   return { ok: true, fileName: result.fileName, lines: result.markdown.split("\n").length };
-})(window.figma);
+  };
+  const source = main.toString();
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < source.length; i++) hash = Math.imul(hash ^ source.charCodeAt(i), 0x01000193) >>> 0;
+  if (source.length !== __EXPECTED_LENGTH__ || hash !== __EXPECTED_HASH__) {
+    return { ok: false, reason: "SCRIPT_MODIFIED", message: "build.py가 만든 스크립트와 다릅니다. 다시 만들어 수정 없이 보내세요." };
+  }
+  return await main(window.figma);
+})();
