@@ -9,8 +9,8 @@ Figma MCP나 API를 쓰지 않아 무료 플랜에서도, 보기 권한만 있�
 
 ## 사용법
 ```
-/knockdog:figma-to-md https://www.figma.com/design/<파일>?node-id=48-9707
-/knockdog:figma-to-md <링크> --desc
+/knockdog:figma-to-md <피그마 링크>          # 화면 문구 전부 + 디스크립션
+/knockdog:figma-to-md <피그마 링크> --desc   # 디스크립션만
 ```
 추출 범위는 링크의 `node-id`로 정해집니다. 피그마에서 요소를 선택하고 Copy link를 하면 그 요소의 `node-id`가 붙습니다.
 - 프레임을 선택한 링크: 그 화면만
