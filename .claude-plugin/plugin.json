@@ -1,6 +1,6 @@
 {
   "name": "knockdog",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "PRD·피그마 기반 작업문서 생성 등 팀 공용 Claude Code 스킬",
   "author": {
     "name": "knockdog"
